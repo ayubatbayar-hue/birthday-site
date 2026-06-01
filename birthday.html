@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+/* Slide нийт */
+.slide {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
+/* backgrounds */
+.slide1 {
+  background: linear-gradient(270deg, #ff758c, #ff7eb3, #fad0c4);
+  background-size: 600% 600%;
+  animation: bgMove 10s ease infinite;
+}
+
+.slide2 {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.slide3 {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* animation */
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* card */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  max-width: 90%;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 22px;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* mobile */
+@media (max-width: 480px) {
+  h1 { font-size: 20px; }
+  p { font-size: 14px; }
+  button { padding: 8px 16px; font-size: 14px; }
+}
+
+/* confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall 3s linear;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<section class="slide slide1">
+  <div class="card">
+    <h1>🎉 Төрсөн өдрийн мэнд! 🎉</h1>
+    <p>Чи бол миний хамгийн special хүн 💖</p>
+    <button onclick="surprise()">Доош scroll 👇</button>
+  </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide slide2">
+  <div class="card">
+    <h1>💖 Чамд 💖</h1>
+    <p>
+      Чи бол хамгийн дайчин, миний мэдэх хамгийн үзэсгэлэнтэй охин.  
+      Чамтай олон гоё дурсамжийг бүтээнэ гэж найдаж байна 💫
+    </p>
+  </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide slide3">
+  <div class="card">
+    <h1>💌 Чамд зориулж 💌</h1>
+    <p>
+      Сэрүүлэг тас хийж цагийн зүү 7 -г <br><br>
+
+      Түнэр харанхуйг зүсч гэгээ энд ноёлно  
+      Анх таарч байсан үе яг одоо л мэт <br><br>
+
+      Чамайг найрсан минь дэлхийн аваргын  
+      Финалын гоол мэт <br><br>
+
+      Би харсан, ирээдүйгээ бодож хар дарсан  
+      Чиний орон зайг өөр хэн ч нөхөж чадахгүй шүү <br><br>
+
+      Бид маргасан, маргааш орой нь мартсан  
+      Миний хоёр нүд чамаас өөрийг хардаггүй шүү 💖<br><br>
+
+      🎂 Төрсөн өдрийн мэнд хүргье 🎂
+    </p>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=happy-birthday-piano-version-112193.mp3"></audio>
+
+<script>
+function surprise() {
+  let music = document.getElementById("music");
+  music.volume = 0.3;
+  music.play();
+
+  for(let i=0; i<30; i++){
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(conf);
+
+    setTimeout(()=>conf.remove(),3000);
+  }
+
+  window.scrollBy({
+    top: window.innerHeight,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
